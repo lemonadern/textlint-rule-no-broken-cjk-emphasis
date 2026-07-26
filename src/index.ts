@@ -1,7 +1,8 @@
 import type { TextlintRuleReporter } from "@textlint/types";
 
+import { isCommonMarkPunctuation } from "./commonmark-punctuation";
+
 const STAR_RUN_PATTERN = /\*+/gu;
-const PUNCTUATION_PATTERN = /^\p{P}$/u;
 const WHITESPACE_PATTERN = /^\s$/u;
 
 function characterBefore(text: string, index: number): string | undefined {
@@ -12,15 +13,11 @@ function characterAfter(text: string, index: number): string | undefined {
     return /^./u.exec(text.slice(index))?.[0];
 }
 
-function isPunctuation(character: string | undefined): boolean {
-    return character !== undefined && PUNCTUATION_PATTERN.test(character);
-}
-
 function isNonSpaceNonPunctuation(character: string | undefined): boolean {
     return (
         character !== undefined &&
         !WHITESPACE_PATTERN.test(character) &&
-        !PUNCTUATION_PATTERN.test(character)
+        !isCommonMarkPunctuation(character)
     );
 }
 
@@ -50,24 +47,24 @@ const reporter: TextlintRuleReporter = (context) => {
                 const after = characterAfter(node.raw, end);
                 const padding = locator.range([start, end]);
 
-                if (isNonSpaceNonPunctuation(before) && isPunctuation(after)) {
+                if (isNonSpaceNonPunctuation(before) && isCommonMarkPunctuation(after)) {
                     report(
                         node,
                         new RuleError(
-                            `「${delimiter}」の直後が約物のため、強調の開始として解釈されません。` +
-                                `約物を強調範囲の外に出すか、「${delimiter}」の直前に空白を入れてください。`,
+                            `「${delimiter}」の直後が約物または記号のため、強調の開始として解釈されません。` +
+                                `約物または記号を強調範囲の外に出すか、「${delimiter}」の直前に空白を入れてください。`,
                             { padding }
                         )
                     );
                     continue;
                 }
 
-                if (isPunctuation(before) && isNonSpaceNonPunctuation(after)) {
+                if (isCommonMarkPunctuation(before) && isNonSpaceNonPunctuation(after)) {
                     report(
                         node,
                         new RuleError(
-                            `「${delimiter}」の直前が約物のため、強調の終了として解釈されません。` +
-                                `約物を強調範囲の外に出すか、「${delimiter}」の直後に空白を入れてください。`,
+                            `「${delimiter}」の直前が約物または記号のため、強調の終了として解釈されません。` +
+                                `約物または記号を強調範囲の外に出すか、「${delimiter}」の直後に空白を入れてください。`,
                             { padding }
                         )
                     );

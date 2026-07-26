@@ -26,16 +26,18 @@
   ],
   "scripts": {
     "build": "tsc --project tsconfig.build.json",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm test && npm run typecheck && npm run build"
   },
   "engines": {
     "node": ">=20.0.0"
   },
+  "dependencies": {
+    "@textlint/types": "^15.7.1"
+  },
   "devDependencies": {
     "@textlint/markdown-to-ast": "^15.7.1",
-    "@textlint/types": "^15.7.1",
     "@types/node": "^24.13.3",
     "textlint-tester": "^15.7.1",
     "typescript": "^5.9.3",
