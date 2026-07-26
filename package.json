@@ -1,0 +1,43 @@
+{
+  "name": "textlint-rule-no-broken-cjk-emphasis",
+  "version": "0.1.0",
+  "description": "CJK約物との隣接によって壊れるMarkdownの強調構文を検出するtextlintルール",
+  "keywords": [
+    "textlint",
+    "textlintrule",
+    "markdown",
+    "cjk",
+    "emphasis"
+  ],
+  "license": "MIT",
+  "author": "lemonadern",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lemonadern/textlint-rule-no-broken-cjk-emphasis.git"
+  },
+  "homepage": "https://github.com/lemonadern/textlint-rule-no-broken-cjk-emphasis#readme",
+  "bugs": {
+    "url": "https://github.com/lemonadern/textlint-rule-no-broken-cjk-emphasis/issues"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib/"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm test && npm run typecheck && npm run build"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@textlint/types": "^15.7.1",
+    "@types/node": "^24.13.3",
+    "textlint-tester": "^15.7.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
+  }
+}
