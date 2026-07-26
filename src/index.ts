@@ -51,8 +51,8 @@ const reporter: TextlintRuleReporter = (context) => {
                     report(
                         node,
                         new RuleError(
-                            `「${delimiter}」の直後が約物または記号のため、強調の開始として解釈されません。` +
-                                `約物または記号を強調範囲の外に出すか、「${delimiter}」の直前に空白を入れてください。`,
+                            `\`${delimiter}\` の直後が約物または記号のため、強調の開始として解釈されません。` +
+                                `約物または記号を強調範囲の外に出すか、\`${delimiter}\` の直前に空白を入れてください。`,
                             { padding }
                         )
                     );
@@ -63,8 +63,8 @@ const reporter: TextlintRuleReporter = (context) => {
                     report(
                         node,
                         new RuleError(
-                            `「${delimiter}」の直前が約物または記号のため、強調の終了として解釈されません。` +
-                                `約物または記号を強調範囲の外に出すか、「${delimiter}」の直後に空白を入れてください。`,
+                            `\`${delimiter}\` の直前が約物または記号のため、強調の終了として解釈されません。` +
+                                `約物または記号を強調範囲の外に出すか、\`${delimiter}\` の直後に空白を入れてください。`,
                             { padding }
                         )
                     );
