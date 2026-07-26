@@ -97,7 +97,16 @@ CommonMark と異なる規則で CJK の約物に隣接した強調を解釈す�
 バックスラッシュが `*` の run の先頭をエスケープしている場合は、その run 全体を検出対象外とします。
 run の一部だけがエスケープされる記述を、個別の delimiter に分解して評価しません。
 
-背景となる議論は [CommonMark spec issue #650](https://github.com/commonmark/commonmark-spec/issues/650) を参照してください。
+## 参考資料
+
+問題の背景と検出ロジックの出典です。
+
+- [Emphasis with CJK punctuation — commonmark-spec #650](https://github.com/commonmark/commonmark-spec/issues/650) — 問題の出典となる CommonMark spec の議論
+- [Emphasis and East Asian text — CommonMark forum](https://talk.commonmark.org/t/emphasis-and-east-asian-text/2491) — CommonMark 側の議論
+- [なぜ強調表示できず \*\* が表示されるのか — Perl で始まった Markdown の歴史と日本語文書における課題](https://speakerdeck.com/kwahiro/nazeqiang-diao-biao-shi-dekizu-star-star-gabiao-shi-sarerunoka-perldeshi-matutamarkdownnoli-shi-tori-ben-yu-wen-shu-niokeruke-ti) — 問題の歴史的経緯の解説（YAPC::Fukuoka 2025）
+- [Markdown で日本語のテキストの括弧囲みを強調するのが難しい件](https://gist.github.com/MurakamiShinyu/da24dbd6c1c2342331aa9dda23de477f) — 日本語での解説
+- [cmark-cjk-lint.rb](https://gist.github.com/ssig33/62bdcb313c92a12fbb01335e69f18b4c) — 検出ロジックの参考にした正規表現ベースの実装
+- [remark-cjk-friendly](https://github.com/tats-u/markdown-cjk-friendly) — 検出ではなくパーサ側で問題を解消するアプローチ。この種のパーサを使う環境では本ルールの無効化を検討してください
 
 ## ライセンス
 
