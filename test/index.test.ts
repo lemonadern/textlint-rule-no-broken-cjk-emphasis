@@ -54,6 +54,17 @@ tester.run("no-broken-cjk-emphasis", rule, {
             ]
         },
         {
+            text: "**SMTP（Simple Mail Transfer Protocol）**は送信用です",
+            errors: [
+                {
+                    message:
+                        "`**` の直前が約物または記号のため、強調の終了として解釈されません。" +
+                        "約物または記号を強調範囲の外に出すか、`**` の直後に空白を入れてください。",
+                    range: [37, 39]
+                }
+            ]
+        },
+        {
             text: "これは**「重要」な箇所**です",
             errors: [
                 {

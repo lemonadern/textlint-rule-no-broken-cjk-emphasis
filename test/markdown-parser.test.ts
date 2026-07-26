@@ -65,6 +65,16 @@ describe("CommonMark emphasis parsing", () => {
             ]
         },
         {
+            markdown: "**SMTP（Simple Mail Transfer Protocol）**は送信用です",
+            expected: [
+                {
+                    type: "Str",
+                    raw: "**SMTP（Simple Mail Transfer Protocol）**は送信用です",
+                    range: [0, 45]
+                }
+            ]
+        },
+        {
             markdown: "これは**「重要」な箇所**です",
             expected: [
                 {
