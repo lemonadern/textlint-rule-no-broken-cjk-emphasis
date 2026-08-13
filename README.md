@@ -1,4 +1,4 @@
-# textlint-rule-no-broken-cjk-emphasis
+# @lemonadern/textlint-rule-no-broken-cjk-emphasis
 
 CJK の約物との位置関係によって、Markdown の強調として解釈されない `*` を検出する textlint ルールです。
 
@@ -25,7 +25,7 @@ CommonMark の強調構文は、`*` の前後にある空白、約物、記号�
 ## インストール
 
 ```sh
-npm install --save-dev textlint-rule-no-broken-cjk-emphasis
+npm install --save-dev @lemonadern/textlint-rule-no-broken-cjk-emphasis
 ```
 
 ## 設定
@@ -35,7 +35,7 @@ npm install --save-dev textlint-rule-no-broken-cjk-emphasis
 ```json
 {
   "rules": {
-    "no-broken-cjk-emphasis": true
+    "@lemonadern/no-broken-cjk-emphasis": true
   }
 }
 ```
