@@ -1,5 +1,5 @@
 {
-  "name": "textlint-rule-no-broken-cjk-emphasis",
+  "name": "@lemonadern/textlint-rule-no-broken-cjk-emphasis",
   "version": "0.1.0",
   "description": "CJK約物との隣接によって壊れるMarkdownの強調構文を検出するtextlintルール",
   "keywords": [
@@ -24,6 +24,9 @@
   "files": [
     "lib/"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc --project tsconfig.build.json",
     "test": "vitest run",
