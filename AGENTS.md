@@ -14,7 +14,8 @@ Node.js は mise で 24.18.0 に固定（`mise.toml`）。単一テストの実�
 
 ## 構成
 
-- `src/index.ts` — ルール本体。`Str` ノード単位で `\*+` の run を走査し、開始側（直前が文字・直後が約物/記号）と終了側（直前が約物/記号・直後が文字）の失敗を報告する
+- `src/index.ts` — ルール本体。`Str` ノード単位で `\*+` の run を走査し、同じ長さの run を左から開始役/終了役にペアリングしたうえで、`src/flanking.ts` の判定結果と役割の不一致を報告する
+- `src/flanking.ts` — CommonMark の left-flanking / right-flanking 判定（`*` の canOpen / canClose に対応）
 - `src/commonmark-punctuation.ts` — CommonMark 定義の約物・記号判定（`\p{P}` + `\p{S}`）
 - `test/markdown-parser.test.ts` — characterization test。境界例に対するパーサの実測（AST 構成）を固定する
 - `test/index.test.ts` — textlint-tester による valid / invalid テスト
@@ -27,6 +28,8 @@ Node.js は mise で 24.18.0 に固定（`mise.toml`）。単一テストの実�
 - `_` / `__` は対象外（単語内利用の追加規則があり誤検出が増えるため、後続バージョンで検討）
 - fixer / suggestion は提供しない。「約物を外に出す」か「delimiter の外側に空白を入れる」かは文脈依存で、ルール側で決定できない
 - 診断メッセージは日本語。回避策は必ず両方（約物を外へ出す・空白を入れる）を案内し、どちらかを推奨しない。`CommonMark` などの背景用語はメッセージに含めず README で説明する
+- 同じ長さの run は、左から機械的に「開始 → 終了 → 開始 → …」の対とみなす。孤立した run（個数が奇数のときの最後の 1 個）だけは対応関係を決められないため独立判定にフォールバックする
+- 局所的に同じ形の run が複数並ぶ曖昧性は解けないため、壊れた終了 run を見逃すことがある（既知の limitation。README「注意点」参照）
 
 ## テストの書き方
 
