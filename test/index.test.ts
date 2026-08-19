@@ -23,7 +23,7 @@ tester.run("no-broken-cjk-emphasis", rule, {
         '<span title="これは**「重要」**です">text</span>',
         "これは__「重要」__です",
         "これは_「重要」_です",
-        "RMS は通常、 **Richard Matthew Stallman（リチャード・ストールマン）** の略です。",
+        "URL は通常、 **Uniform Resource Locator（ユニフォーム・リソース・ロケーター）** の略です。",
         // 約物を伴わない孤立した `*` は報告しない
         "あ**A* あ",
         "あ**A*"
@@ -127,13 +127,13 @@ tester.run("no-broken-cjk-emphasis", rule, {
             errors: [{ range: [4, 6] }, { range: [10, 12] }]
         },
         {
-            text: "RMS は通常、**Richard Matthew Stallman（リチャード・ストールマン）**の略です。",
+            text: "URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
             errors: [
                 {
                     message:
                         "`**` の直前が約物または記号のため、強調の終了として解釈されません。" +
                         "約物または記号を強調範囲の外に出すか、`**` の直後に空白を入れてください。",
-                    range: [48, 50]
+                    range: [53, 55]
                 }
             ]
         },
@@ -184,7 +184,7 @@ tester.run("no-broken-cjk-emphasis", rule, {
         },
         {
             // 既知の limitation の例（README「注意点」/ AGENTS.md 参照）
-            text: "AB は A（B）**の略。RMS は通常、**Richard Matthew Stallman（リチャード・ストールマン）**の略です。",
+            text: "AB は A（B）**の略。URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
             errors: [
                 {
                     message:
@@ -196,12 +196,12 @@ tester.run("no-broken-cjk-emphasis", rule, {
                     message:
                         "`**` の直前が約物または記号のため、強調の終了として解釈されません。" +
                         "約物または記号を強調範囲の外に出すか、`**` の直後に空白を入れてください。",
-                    range: [62, 64]
+                    range: [67, 69]
                 }
             ]
         },
         {
-            text: "AB は A（B）**の略。RMS は通常、**Richard Matthew Stallman",
+            text: "AB は A（B）**の略。URL は通常、**Uniform Resource Locator",
             errors: [
                 {
                     message:

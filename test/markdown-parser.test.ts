@@ -85,12 +85,12 @@ describe("CommonMark emphasis parsing", () => {
             ]
         },
         {
-            markdown: "RMS は通常、**Richard Matthew Stallman（リチャード・ストールマン）**の略です。",
+            markdown: "URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
             expected: [
                 {
                     type: "Str",
-                    raw: "RMS は通常、**Richard Matthew Stallman（リチャード・ストールマン）**の略です。",
-                    range: [0, 55]
+                    raw: "URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
+                    range: [0, 60]
                 }
             ]
         },
@@ -108,24 +108,24 @@ describe("CommonMark emphasis parsing", () => {
             // 単一 Str に `**` が 3 個（奇数）残る例。いずれも「直前が約物・直後が文字」という
             // 局所的に同じ形をしており、どの run が対になっていないのかを周辺の文字だけでは決められない
             markdown:
-                "AB は A（B）**の略。RMS は通常、**Richard Matthew Stallman（リチャード・ストールマン）**の略です。",
+                "AB は A（B）**の略。URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
             expected: [
                 {
                     type: "Str",
-                    raw: "AB は A（B）**の略。RMS は通常、**Richard Matthew Stallman（リチャード・ストールマン）**の略です。",
-                    range: [0, 69]
+                    raw: "AB は A（B）**の略。URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
+                    range: [0, 74]
                 }
             ]
         },
         {
             // 単一 Str に `**` が 2 個（偶数）残る例。1 個目（直前 `）`・直後 `の`）と
-            // 2 個目（直前 `、`・直後 `R`）は局所的に同じ「約物 → 文字」の形をしており、
+            // 2 個目（直前 `、`・直後 `U`）は局所的に同じ「約物 → 文字」の形をしており、
             // どちらが壊れた終了側かを周辺の文字だけでは決められない
-            markdown: "AB は A（B）**の略。RMS は通常、**Richard Matthew Stallman",
+            markdown: "AB は A（B）**の略。URL は通常、**Uniform Resource Locator",
             expected: [
                 {
                     type: "Str",
-                    raw: "AB は A（B）**の略。RMS は通常、**Richard Matthew Stallman",
+                    raw: "AB は A（B）**の略。URL は通常、**Uniform Resource Locator",
                     range: [0, 48]
                 }
             ]
