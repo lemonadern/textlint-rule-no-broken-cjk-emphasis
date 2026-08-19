@@ -14,7 +14,7 @@ Node.js は mise で 24.18.0 に固定（`mise.toml`）。単一テストの実�
 
 ## 構成
 
-- `src/index.ts` — ルール本体。`Str` ノード単位で `\*+` の run を走査し、同じ長さの run を左から開始役/終了役にペアリングしたうえで、`src/flanking.ts` の判定結果と役割の不一致を報告する
+- `src/index.ts` — ルール本体。`Str` ノード単位で `\*+` の run（連続する `*`）を走査し、同じ長さの run を左から開始役/終了役にペアリングしたうえで、`src/flanking.ts` の判定結果と役割の不一致を報告する
 - `src/flanking.ts` — CommonMark の left-flanking / right-flanking 判定（`*` の canOpen / canClose に対応）
 - `src/commonmark-punctuation.ts` — CommonMark 定義の約物・記号判定（`\p{P}` + `\p{S}`）
 - `test/markdown-parser.test.ts` — characterization test。境界例に対するパーサの実測（AST 構成）を固定する
