@@ -183,8 +183,7 @@ tester.run("no-broken-cjk-emphasis", rule, {
             ]
         },
         {
-            // 同じ長さの run が複数残るとき、周辺の文字だけではどれが開始でどれが終了かを
-            // 判別できないケースがある。ここでは 1 個目（col9）を見逃し、2・3 個目のみ報告する
+            // 既知の limitation の例（README「注意点」/ AGENTS.md 参照）
             text: "AB は A（B）**の略。RMS は通常、**Richard Matthew Stallman（リチャード・ストールマン）**の略です。",
             errors: [
                 {
