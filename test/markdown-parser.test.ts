@@ -83,6 +83,52 @@ describe("CommonMark emphasis parsing", () => {
                     range: [0, 16]
                 }
             ]
+        },
+        {
+            markdown: "URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
+            expected: [
+                {
+                    type: "Str",
+                    raw: "URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
+                    range: [0, 60]
+                }
+            ]
+        },
+        {
+            // 直感に反する実測: 2 組目の `**` 開始側と 3 組目の `**` 終了側がペアになり、
+            // `を意味し、B は` の部分が Strong として成立してしまう
+            markdown: "A は**X（Y）**を意味し、B は**P（Q）**を意味する。",
+            expected: [
+                { type: "Str", raw: "A は**X（Y）", range: [0, 9] },
+                { type: "Strong", raw: "**を意味し、B は**", range: [9, 21] },
+                { type: "Str", raw: "P（Q）**を意味する。", range: [21, 33] }
+            ]
+        },
+        {
+            // 単一 Str に `**` が 3 個（奇数）残る例。いずれも「直前が約物・直後が文字」という
+            // 局所的に同じ形をしており、どの run が対になっていないのかを周辺の文字だけでは決められない
+            markdown:
+                "AB は A（B）**の略。URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
+            expected: [
+                {
+                    type: "Str",
+                    raw: "AB は A（B）**の略。URL は通常、**Uniform Resource Locator（ユニフォーム・リソース・ロケーター）**の略です。",
+                    range: [0, 74]
+                }
+            ]
+        },
+        {
+            // 単一 Str に `**` が 2 個（偶数）残る例。1 個目（直前 `）`・直後 `の`）と
+            // 2 個目（直前 `、`・直後 `U`）は局所的に同じ「約物 → 文字」の形をしており、
+            // どちらが壊れた終了側かを周辺の文字だけでは決められない
+            markdown: "AB は A（B）**の略。URL は通常、**Uniform Resource Locator",
+            expected: [
+                {
+                    type: "Str",
+                    raw: "AB は A（B）**の略。URL は通常、**Uniform Resource Locator",
+                    range: [0, 48]
+                }
+            ]
         }
     ])("$markdown", ({ markdown, expected }) => {
         expect(summarizeInlineNodes(markdown)).toEqual(expected);
